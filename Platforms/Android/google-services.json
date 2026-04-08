@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "145836079812",
+    "project_id": "vedic-e508f",
+    "storage_bucket": "vedic-e508f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:145836079812:android:15a489bfd9cfe2c5dea791",
+        "android_client_info": {
+          "package_name": "com.companyname.vedic_hbr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCScO-Te2P2C39us4g5AUslVCqlDG86UTQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

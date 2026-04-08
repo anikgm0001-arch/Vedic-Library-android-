@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sfPdf="clr-namespace:Syncfusion.Maui.PdfViewer;assembly=Syncfusion.Maui.PdfViewer"
+             x:Class="vedic_hbr.MainPage"
+             BackgroundColor="#FFF3E0">
+
+    <!-- 🔥 MAIN GRID -->
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+        <!-- 🔶 Header Frame -->
+        <Frame Grid.Row="0"
+         x:Name="heading"      
+       BackgroundColor="#FFCC80"
+        BorderColor="#FFB74D"
+       Padding="10"
+       Margin="10,10,10,0"
+       CornerRadius="0"
+       HasShadow="True">
+
+            <VerticalStackLayout Spacing="5">
+
+                <!-- 🕉️ OM -->
+                <Label Text="ओ३म्"
+               FontSize="32"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="#5D4037"/>
+
+                <!-- TITLE -->
+                <Label Text="VEDIC LIBRARY"
+               FontSize="35"
+               FontFamily="MuktaExtraBold"
+               HorizontalOptions="Center"
+               FontAttributes="Bold"
+               TextColor="#4E342E">
+
+                    <Label.Shadow>
+                        <Shadow Brush="#5D4037"
+                        Offset="2,2"
+                        Opacity="0.3"/>
+                    </Label.Shadow>
+
+                </Label>
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+        <!-- SEARCH -->
+        <SearchBar Grid.Row="2"
+                   x:Name="searchBar"
+                   Placeholder="Search Books..."
+                   BackgroundColor="#FFF3E0"
+                   TextColor="Black"
+                   Margin="10,10"
+                   TextChanged="OnSearchTextChanged"/>
+
+        <!-- 📚 CONTENT AREA -->
+        <Grid Grid.Row="3">
+
+            <!-- LIST -->
+            <ListView x:Name="resultList"
+                      Margin="10"
+                      SeparatorVisibility="None"
+                      RowHeight="60"
+                      ItemSelected="OnItemSelected"
+                      VerticalOptions="FillAndExpand">
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="10"
+                                         BackgroundColor="#FFD54F"
+                                         Margin="5">
+
+                                <Label Text="{Binding .}"
+                                       FontSize="18"
+                                       TextColor="#4E342E"/>
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+
+            </ListView>
+
+            <!-- PDF VIEW -->
+            <sfPdf:SfPdfViewer x:Name="pdfViewer"
+                               IsVisible="False"
+                               BackgroundColor="White"/>
+            <!-- 🔥 LOADING OVERLAY -->
+            <Grid x:Name="loadingOverlay"
+      BackgroundColor="#80000000"
+      IsVisible="False">
+
+                <VerticalStackLayout
+        VerticalOptions="Center"
+        HorizontalOptions="Center"
+        Spacing="10">
+
+                    <ActivityIndicator IsRunning="True"
+                           Color="White"
+                           WidthRequest="40"
+                           HeightRequest="40"/>
+
+                    <Label Text="📖 Opening text..."
+               TextColor="White"
+               FontSize="16"
+               HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+        </Grid>
+
+        <!-- 🪔 FIXED MANTRA -->
+        <Frame Grid.Row="4"
+       x:Name="mantraBox"
+       BackgroundColor="#FFCC80"
+       Padding="12"
+       Margin="0"
+       CornerRadius="0"
+       BorderColor="#FFB74D">
+
+            <VerticalStackLayout Spacing="2">
+
+                <!-- Sanskrit -->
+                <Label Text="জ্ঞানান্মুক্তিঃ"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalTextAlignment="Center"
+               TextColor="#4E342E"/>
+
+                <!-- Bengali Meaning -->
+                <Label Text="জ্ঞানেই মুক্তি"
+               FontSize="16"
+                       FontAttributes="Bold"
+               HorizontalTextAlignment="Center"
+               TextColor="#6D4C41"/>
+
+                <!-- Source -->
+                <Label Text="সাংখ্যদর্শন ৩/২৩"
+               FontSize="13"
+               HorizontalTextAlignment="Center"
+               TextColor="#8D6E63"/>
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+    </Grid>
+
+</ContentPage>
